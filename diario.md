@@ -5,3 +5,5 @@
 ### Giorno 1/30 (2026-12-02)
 - Valore totale 30.00€ (+0.0% rispetto a 30.00€), contanti 30.00€, zona di sicurezza: normale. Mercato: la piu' forte e' SOL (+0.29), la piu' debole ETH (+0.00).
 
+- (Telegram non raggiunto: HTTPError 401 {"ok":false,"error_code":401,"description":"Unauthorized"})
+- (Telegram non raggiunto: HTTPError 401 {"ok":false,"error_code":401,"description":"Unauthorized"})
