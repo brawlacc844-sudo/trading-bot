@@ -198,16 +198,26 @@ def tenuto_abbastanza(pos, adesso):
 
 
 def invia_telegram(testo):
-    """Manda un messaggio su Telegram. Se non e' configurato o fallisce, il bot continua lo stesso."""
+    """Manda un messaggio su Telegram. Restituisce True se e' partito. Se fallisce, il bot continua lo stesso."""
+    manuale = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
     token = os.environ.get("TELEGRAM_TOKEN", "").strip()
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat:
-        return
+        if manuale:
+            scrivi_diario("- (Telegram: il bot non vede i segreti TELEGRAM_TOKEN e/o TELEGRAM_CHAT_ID: controlla nome e scheda 'Azioni' dei segreti)")
+        return False
     try:
         dati = urllib.parse.urlencode({"chat_id": chat, "text": testo}).encode()
         urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=dati, timeout=20)
+        return True
     except Exception as errore:
-        scrivi_diario(f"- (Telegram non raggiunto: {type(errore).__name__})")
+        dettaglio = ""
+        try:
+            dettaglio = errore.read().decode("utf-8", "ignore")[:200]
+        except Exception:
+            pass
+        scrivi_diario(f"- (Telegram non raggiunto: {type(errore).__name__} {getattr(errore, 'code', '')} {dettaglio})")
+        return False
 
 
 def valore_posizioni(stato, prezzi):
@@ -474,9 +484,11 @@ def main():
         if analisi:
             m = max(analisi, key=lambda n: analisi[n]["score"])
             top = f"\nMigliore segnale: {m} ({analisi[m]['score']:+.2f})"
-        invia_telegram(f"☀️ Buongiorno! Riepilogo delle {locale:%H:%M}.\nPossiedo: {possiedo}.{top}" + coda)
-        stato["ultimo_avviso"] = oggi_it
-        salva_stato(stato)
+        if invia_telegram(f"☀️ Buongiorno! Riepilogo delle {locale:%H:%M}.\nPossiedo: {possiedo}.{top}" + coda):
+            stato["ultimo_avviso"] = oggi_it
+            salva_stato(stato)
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        invia_telegram("✅ Prova riuscita: il collegamento Telegram funziona." + coda)
 
 if __name__ == "__main__":
     main()
