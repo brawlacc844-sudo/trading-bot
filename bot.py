@@ -11,6 +11,8 @@ I soldi sono tutti VIRTUALI: il bot non e' collegato a nessun conto.
 import json
 import math
 import os
+import urllib.parse
+from zoneinfo import ZoneInfo
 import urllib.request
 from datetime import datetime, timezone
 
@@ -19,19 +21,30 @@ SALDO_INIZIALE = 30.0        # euro virtuali iniziali
 GIORNI_PROVA = 30            # durata della prova
 SOGLIA_META = 0.50           # non scendere sotto il 50% del saldo iniziale...
 MARGINE_ECCEZIONE = 0.30     # ...salvo eccezione, fino a un massimo di -30% di quella meta'
-COMMISSIONE = 0.004          # 0,4% per operazione (come Kraken)
+COMMISSIONE = 0.008          # 0,8% per operazione: commissione "taker" di Kraken Pro per chi parte da zero (ordini al volo)
+# Minimi di Kraken per ogni ordine, in unita' di cripto (pagina "Overview of deposit and trade minimums").
+# All'avvio il bot prova a rileggerli dal sito di Kraken; se non ci riesce usa questi.
+MIN_QTY = {"BTC": 0.00006, "ETH": 0.002, "SOL": 0.05, "ADA": 20.0, "XRP": 4.0}
+MIN_COSTO = 1.0              # valore minimo in euro di un ordine (Kraken: circa 1 dollaro)
+ORE_MIN_TENUTA = 0          # 0 = nessuna attesa: puo' vendere appena il segnale lo consiglia
 SLIPPAGE = 0.001             # 0,1% di scarto sul prezzo, per realismo
 MONETE = {"BTC": "XBTEUR", "ETH": "ETHEUR", "SOL": "SOLEUR", "ADA": "ADAEUR", "XRP": "XRPEUR"}
 
 SCENARIO_CROLLO = 0.20       # il bot si chiede sempre: "e se una cripto perdesse il 20%?"
-MAX_PER_MONETA = 0.35        # al massimo il 35% del saldo su una sola cripto
-MAX_INVESTITO = 0.80         # al massimo l'80% del saldo investito (il resto resta in contanti)
-MIN_ORDINE = 2.0             # niente operazioni sotto i 2 euro
-STOP_TRAILING = 0.08         # vendi se il prezzo cala dell'8% dal massimo raggiunto
-SOGLIA_ACQUISTO = 0.35       # punteggio minimo per comprare
+MAX_PER_MONETA = 0.45        # al massimo il 45% del saldo su una sola cripto
+MAX_INVESTITO = 0.90         # al massimo il 90% del saldo investito (il resto resta in contanti)
+MIN_ORDINE = 0.50            # niente operazioni sotto i 50 centesimi
+MAX_ACQUISTI_PER_GIRO = 2    # quante cripto diverse puo' comprare in un giro
+PRENDI_PROFITTO = 0.05       # se una cripto guadagna il 5% e il segnale si indebolisce, incassa
+STOP_TRAILING = 0.09         # vendi se il prezzo cala del 9% dal massimo raggiunto
+SOGLIA_ACQUISTO = 0.45       # punteggio minimo per comprare (piu' basso = piu' operazioni = piu' commissioni)
 SOGLIA_ECCEZIONE = 0.75      # punteggio minimo per l'eccezione (sforare la meta')
-SOGLIA_VENDITA = -0.25       # sotto questo punteggio si vende tutto
+SOGLIA_VENDITA = -0.30       # sotto questo punteggio si vende tutto
 # -----------------------------------------------------------------
+
+NOTIFICA_OGNI_ORA = False    # True = messaggio Telegram ad ogni giro; False = solo operazioni + riepilogo del giorno
+
+NOTIFICHE = []               # messaggi da inviare a fine giro
 
 FILE_STATO = "stato.json"
 FILE_PREZZI = "prezzi.csv"
@@ -160,6 +173,43 @@ def scrivi_diario(testo):
         f.write(testo + "\n")
 
 
+def aggiorna_regole_kraken():
+    """Rilegge da Kraken minimi d'ordine e commissione. Se non riesce, restano i valori scritti sopra."""
+    global COMMISSIONE
+    try:
+        risultato = chiedi(f"{API}/AssetPairs?pair={','.join(MONETE.values())}")
+    except Exception:
+        return
+    for nome, coppia in MONETE.items():
+        for info in risultato.values():
+            if info.get("altname") == coppia:
+                try:
+                    MIN_QTY[nome] = float(info["ordermin"])
+                    COMMISSIONE = float(info["fees"][0][1]) / 100
+                except Exception:
+                    pass
+
+
+def tenuto_abbastanza(pos, adesso):
+    ts = pos.get("ts")
+    if not ts:
+        return True
+    return (adesso - datetime.fromisoformat(ts)).total_seconds() / 3600 >= ORE_MIN_TENUTA
+
+
+def invia_telegram(testo):
+    """Manda un messaggio su Telegram. Se non e' configurato o fallisce, il bot continua lo stesso."""
+    token = os.environ.get("TELEGRAM_TOKEN", "").strip()
+    chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat:
+        return
+    try:
+        dati = urllib.parse.urlencode({"chat_id": chat, "text": testo}).encode()
+        urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=dati, timeout=20)
+    except Exception as errore:
+        scrivi_diario(f"- (Telegram non raggiunto: {type(errore).__name__})")
+
+
 def valore_posizioni(stato, prezzi):
     totale = 0.0
     for nome, pos in stato["monete"].items():
@@ -182,8 +232,13 @@ def zona_di(equity, pavimento, limite):
 # ---------------- OPERAZIONI VIRTUALI ----------------
 def vendi(stato, nome, frazione, prezzo, motivo, adesso):
     pos = stato["monete"][nome]
-    if frazione < 0.999 and pos["qty"] * prezzo * (1 - frazione) < 1.0:
-        frazione = 1.0
+    minq = MIN_QTY.get(nome, 0.0)
+    if pos["qty"] < minq or pos["qty"] * prezzo < MIN_COSTO:
+        return  # quantita' sotto il minimo di Kraken: non si puo' vendere
+    prova = pos["qty"] * frazione
+    if frazione < 0.999 and (prova < minq or pos["qty"] - prova < minq or prova * prezzo < MIN_COSTO
+                             or pos["qty"] * prezzo * (1 - frazione) < MIN_COSTO):
+        frazione = 1.0  # una vendita parziale scenderebbe sotto i minimi: vendo tutto
     qty = pos["qty"] * frazione
     incasso = qty * prezzo * (1 - SLIPPAGE) * (1 - COMMISSIONE)
     costo_parte = pos["costo"] * frazione
@@ -201,6 +256,7 @@ def vendi(stato, nome, frazione, prezzo, motivo, adesso):
         f"- **{adesso:%Y-%m-%d %H:%M} UTC - VENDITA di {nome}**: vendo {quanto} ({incasso:.2f}€ incassati, "
         f"{'guadagno' if esito >= 0 else 'perdita'} di {abs(esito):.2f}€ su questa parte). Perche': {motivo}"
     )
+    NOTIFICHE.append(f"🔴 VENDITA {nome}: {quanto}, incassati {incasso:.2f}€ ({'+' if esito >= 0 else '-'}{abs(esito):.2f}€).\nPerche': {motivo}")
 
 
 def compra(stato, nome, euro, prezzo, motivo, adesso, eccezione, caduta_peggiore):
@@ -210,6 +266,7 @@ def compra(stato, nome, euro, prezzo, motivo, adesso, eccezione, caduta_peggiore
     pos = stato["monete"].setdefault(nome, {"qty": 0.0, "costo": 0.0, "max_prezzo": prezzo})
     pos["qty"] += qty
     pos["costo"] += euro
+    pos["ts"] = adesso.isoformat()
     pos["max_prezzo"] = max(pos["max_prezzo"], prezzo)
     pos["ultimo_prezzo"] = prezzo
     etichetta = "ACQUISTO IN ECCEZIONE" if eccezione else "ACQUISTO"
@@ -221,6 +278,7 @@ def compra(stato, nome, euro, prezzo, motivo, adesso, eccezione, caduta_peggiore
         f"il saldo scenderebbe a circa {caduta_peggiore:.2f}€."
         + (" Sto usando l'ECCEZIONE perche' il segnale e' fortissimo e tutti gli indicatori concordano." if eccezione else "")
     )
+    NOTIFICHE.append(f"🟢 {etichetta} {nome}: spesi {euro:.2f}€.\nPerche': {motivo}" + ("\n⚠️ Uso l'eccezione (sotto la meta')." if eccezione else ""))
 
 
 # ---------------- PROGRAMMA PRINCIPALE ----------------
@@ -255,6 +313,7 @@ def scrivi_riepilogo(stato, prezzi, analisi, adesso, giorno_n, zona):
 
 def main():
     adesso = ora()
+    aggiorna_regole_kraken()
     stato = carica_stato(adesso)
     ini = stato["saldo_iniziale"]
     pavimento = ini * SOGLIA_META
@@ -286,7 +345,7 @@ def main():
             pos["ultimo_prezzo"] = prezzi[nome]
             pos["max_prezzo"] = max(pos["max_prezzo"], prezzi[nome])
 
-    analisi = {n: a for n, a in ((n, analizza(c)) for n, c in chiusure.items()) if a}
+    analisi = {n: a for n, a in ((n, analizza(c + [prezzi[n]])) for n, c in chiusure.items()) if a}   # storico orario + prezzo di questo momento
     inizio = datetime.fromisoformat(stato["inizio"])
     giorni = (adesso - inizio).total_seconds() / 86400
     giorno_n = int(giorni) + 1
@@ -320,7 +379,11 @@ def main():
         if prezzo <= pos["max_prezzo"] * (1 - STOP_TRAILING):
             vendi(stato, nome, 1.0, prezzo,
                   f"il prezzo e' sceso piu' dell'{STOP_TRAILING * 100:.0f}% dal massimo raggiunto: freno di sicurezza per non perdere di piu'", adesso)
-        elif a and a["score"] <= SOGLIA_VENDITA:
+        elif a and tenuto_abbastanza(pos, adesso) and pos["costo"] > 0 and prezzo * pos["qty"] / pos["costo"] - 1 >= PRENDI_PROFITTO and a["score"] < 0.20:
+            guad = prezzo * pos["qty"] / pos["costo"] - 1
+            vendi(stato, nome, 1.0, prezzo,
+                  f"incasso il guadagno: la posizione e' in profitto del {guad * 100:.1f}% e il segnale si sta indebolendo ({a['score']:+.2f})", adesso)
+        elif a and tenuto_abbastanza(pos, adesso) and a["score"] <= SOGLIA_VENDITA:
             vendi(stato, nome, 1.0, prezzo, f"il segnale e' diventato molto debole ({a['score']:+.2f}): {a['testo']}", adesso)
 
     equity = valore_totale(stato, prezzi)
@@ -344,7 +407,7 @@ def main():
         )
         acquisti = 0
         for nome, a in candidate:
-            if acquisti >= 2:
+            if acquisti >= MAX_ACQUISTI_PER_GIRO:
                 break
             equity = valore_totale(stato, prezzi)
             valore_inv = valore_posizioni(stato, prezzi)
@@ -354,13 +417,17 @@ def main():
             cap_norm = (equity - rischio - pavimento) / SCENARIO_CROLLO
             cap_ecc = (equity - rischio - limite) / SCENARIO_CROLLO
             cap_rischio = max(cap_norm, cap_ecc) if eccez_ok else cap_norm
-            euro = min(
+            euro_max = min(
                 cap_rischio,
                 MAX_PER_MONETA * equity - valore_mia,
                 MAX_INVESTITO * equity - valore_inv,
                 stato["contanti"],
             )
-            if euro < MIN_ORDINE:
+            min_euro = max(MIN_ORDINE, MIN_COSTO, MIN_QTY.get(nome, 0.0) * prezzi[nome] * (1 + SLIPPAGE) / (1 - COMMISSIONE) * 1.02)
+            euro = euro_max * min(1.0, 0.4 + a["score"])   # segnale piu' debole = importo piu' piccolo
+            if euro < min_euro:
+                euro = min_euro if euro_max >= min_euro else 0.0   # sotto il minimo di Kraken: o porto l'ordine al minimo o rinuncio
+            if euro < min_euro:
                 continue
             usa_eccezione = euro > cap_norm + 1e-9
             caduta = equity - SCENARIO_CROLLO * (valore_inv + euro)
@@ -392,6 +459,24 @@ def main():
     scrivi_riepilogo(stato, prezzi, analisi, adesso, giorno_n, zona)
     salva_stato(stato)
 
+    # ---- NOTIFICHE TELEGRAM ----
+    locale = adesso.astimezone(ZoneInfo("Europe/Rome"))
+    oggi_it = f"{locale:%Y-%m-%d}"
+    coda = (f"\n💰 Saldo virtuale: {equity:.2f}€ ({(equity / ini - 1) * 100:+.1f}%) - contanti {stato['contanti']:.2f}€ - "
+            f"giorno {giorno_n}/{GIORNI_PROVA}")
+    if NOTIFICHE:
+        invia_telegram("\n\n".join(NOTIFICHE) + "\n" + coda)
+    elif NOTIFICA_OGNI_ORA:
+        invia_telegram("Nessuna operazione questa ora." + coda)
+    if locale.hour >= 7 and stato.get("ultimo_avviso") != oggi_it:
+        possiedo = ", ".join(f"{n} {p['qty'] * prezzi.get(n, p.get('ultimo_prezzo', 0)):.2f}€" for n, p in stato["monete"].items()) or "niente (tutto in contanti)"
+        top = ""
+        if analisi:
+            m = max(analisi, key=lambda n: analisi[n]["score"])
+            top = f"\nMigliore segnale: {m} ({analisi[m]['score']:+.2f})"
+        invia_telegram(f"☀️ Buongiorno! Riepilogo delle {locale:%H:%M}.\nPossiedo: {possiedo}.{top}" + coda)
+        stato["ultimo_avviso"] = oggi_it
+        salva_stato(stato)
 
 if __name__ == "__main__":
     main()
