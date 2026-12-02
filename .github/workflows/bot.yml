@@ -2,7 +2,7 @@ name: Bot trading
 
 on:
   schedule:
-    - cron: "7 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,6 +21,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Esegui il bot
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python bot.py
       - name: Salva i risultati
         run: |
