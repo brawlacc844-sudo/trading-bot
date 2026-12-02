@@ -1,3 +1,7 @@
 # Diario del bot
 
 - 2026-12-01 16:56 UTC: valore totale 30.00€ (contanti 30.00€). Prezzi: BTC 55905.10€, ETH 1553.11€, SOL 67.49€, ADA 0.14€, XRP 0.88€. Nessuna operazione.
+
+### Giorno 1/30 (2026-12-02)
+- Valore totale 30.00€ (+0.0% rispetto a 30.00€), contanti 30.00€, zona di sicurezza: normale. Mercato: la piu' forte e' SOL (+0.29), la piu' debole ETH (+0.00).
+

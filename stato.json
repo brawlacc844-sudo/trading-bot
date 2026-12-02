@@ -1,5 +1,11 @@
 {
   "saldo_iniziale": 30.0,
   "contanti": 30.0,
-  "monete": {}
+  "monete": {},
+  "inizio": "2026-12-02T11:44:08.027638+00:00",
+  "minimo": 30.0,
+  "n_operazioni": 0,
+  "n_eccezioni": 0,
+  "ultimo_giorno": "2026-12-02",
+  "chiusa": false
 }
