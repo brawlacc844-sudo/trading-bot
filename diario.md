@@ -7,3 +7,7 @@
 
 - (Telegram non raggiunto: HTTPError 401 {"ok":false,"error_code":401,"description":"Unauthorized"})
 - (Telegram non raggiunto: HTTPError 401 {"ok":false,"error_code":401,"description":"Unauthorized"})
+
+### Giorno 2/30 (2026-12-04)
+- Valore totale 30.00€ (+0.0% rispetto a 30.00€), contanti 30.00€, zona di sicurezza: normale. Mercato: la piu' forte e' SOL (-0.29), la piu' debole BTC (-0.80).
+
