@@ -15,3 +15,7 @@
 ### Giorno 3/30 (2026-12-05)
 - Valore totale 30.00€ (+0.0% rispetto a 30.00€), contanti 30.00€, zona di sicurezza: normale. Mercato: la piu' forte e' XRP (-0.76), la piu' debole BTC (-0.96).
 
+
+### Giorno 4/30 (2026-12-06)
+- Valore totale 30.00€ (+0.0% rispetto a 30.00€), contanti 30.00€, zona di sicurezza: normale. Mercato: la piu' forte e' XRP (-0.30), la piu' debole ETH (-0.68).
+
