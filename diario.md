@@ -27,3 +27,7 @@
 ### Giorno 6/30 (2026-12-08)
 - Valore totale 30.00€ (+0.0% rispetto a 30.00€), contanti 30.00€, zona di sicurezza: normale. Mercato: la piu' forte e' XRP (-0.35), la piu' debole SOL (-0.67).
 
+
+### Giorno 7/30 (2026-12-09)
+- Valore totale 30.00€ (+0.0% rispetto a 30.00€), contanti 30.00€, zona di sicurezza: normale. Mercato: la piu' forte e' SOL (-0.29), la piu' debole ADA (-0.49).
+
