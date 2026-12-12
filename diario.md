@@ -40,3 +40,7 @@
 ### Giorno 9/30 (2026-12-11)
 - Valore totale 29.09€ (-3.0% rispetto a 30.00€), contanti 16.50€, zona di sicurezza: normale. Mercato: la piu' forte e' ETH (+0.12), la piu' debole SOL (-0.54).
 
+
+### Giorno 10/30 (2026-12-12)
+- Valore totale 29.40€ (-2.0% rispetto a 30.00€), contanti 16.50€, zona di sicurezza: normale. Mercato: la piu' forte e' ETH (+0.22), la piu' debole SOL (-0.48).
+

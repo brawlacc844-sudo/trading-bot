@@ -7,14 +7,14 @@
       "costo": 13.5,
       "max_prezzo": 45581.3,
       "ts": "2026-12-10T01:28:31.937095+00:00",
-      "ultimo_prezzo": 42883.9
+      "ultimo_prezzo": 43950.0
     }
   },
   "inizio": "2026-12-02T11:44:08.027638+00:00",
   "minimo": 29.08690430809699,
   "n_operazioni": 1,
   "n_eccezioni": 0,
-  "ultimo_giorno": "2026-12-11",
+  "ultimo_giorno": "2026-12-12",
   "chiusa": false,
   "ultimo_avviso": "2026-12-11"
 }
