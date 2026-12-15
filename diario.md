@@ -52,3 +52,8 @@
 ### Giorno 12/30 (2026-12-14)
 - Valore totale 29.30€ (-2.3% rispetto a 30.00€), contanti 16.50€, zona di sicurezza: normale. Mercato: la piu' forte e' ETH (+0.15), la piu' debole SOL (-0.27).
 
+- **2026-12-15 07:55 UTC - VENDITA di BTC**: vendo tutto (11.97€ incassati, perdita di 1.53€ su questa parte). Perche': il prezzo e' sceso piu' dell'9% dal massimo raggiunto: freno di sicurezza per non perdere di piu'
+
+### Giorno 13/30 (2026-12-15)
+- Valore totale 28.47€ (-5.1% rispetto a 30.00€), contanti 28.47€, zona di sicurezza: normale. Mercato: la piu' forte e' ETH (-0.61), la piu' debole ADA (-0.76).
+
