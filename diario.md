@@ -65,3 +65,4 @@
 ### Giorno 15/30 (2026-12-17)
 - Valore totale 28.47€ (-5.1% rispetto a 30.00€), contanti 28.47€, zona di sicurezza: normale. Mercato: la piu' forte e' ADA (-0.22), la piu' debole BTC (-0.43).
 
+- **2026-12-17 21:09 UTC - ACQUISTO di ADA**: spendo 12.81€. Perche': punteggio +0.71 (soglia 0.45): trend rialzista (+2.7%), ultime 24h +8.7%, RSI 73, oscillazione giornaliera 3.1%. Prudenza: se ADA e le altre cripto crollassero subito del 20%, il saldo scenderebbe a circa 25.91€.

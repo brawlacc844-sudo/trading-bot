@@ -1,10 +1,18 @@
 {
   "saldo_iniziale": 30.0,
-  "contanti": 28.47263778650423,
-  "monete": {},
+  "contanti": 15.659950782577326,
+  "monete": {
+    "ADA": {
+      "qty": 104.46566365172002,
+      "costo": 12.812687003926904,
+      "max_prezzo": 0.121547,
+      "ts": "2026-12-17T21:09:03.613926+00:00",
+      "ultimo_prezzo": 0.121547
+    }
+  },
   "inizio": "2026-12-02T11:44:08.027638+00:00",
-  "minimo": 28.47263778650423,
-  "n_operazioni": 2,
+  "minimo": 28.35743880245294,
+  "n_operazioni": 3,
   "n_eccezioni": 0,
   "ultimo_giorno": "2026-12-17",
   "chiusa": false,
