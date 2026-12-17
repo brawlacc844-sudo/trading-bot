@@ -1,6 +1,6 @@
 # Riepilogo del bot (VIRTUALE)
 
-Aggiornato: 2026-12-17 10:28 UTC - giorno 15 di 30
+Aggiornato: 2026-12-17 16:54 UTC - giorno 16 di 30
 
 - **Valore totale: 28.47€** (partenza 30.00€, -5.1%)
 - Contanti: 28.47€
@@ -11,8 +11,8 @@ Aggiornato: 2026-12-17 10:28 UTC - giorno 15 di 30
 - Niente: tutto in contanti.
 
 ## Punteggi di oggi (da -1 a +1)
-- ADA: +0.04 - trend ribassista (-1.0%), ultime 24h +5.1%, RSI 90, oscillazione giornaliera 3.2%
-- BTC: -0.23 - trend ribassista (-4.0%), ultime 24h +3.7%, RSI 72, oscillazione giornaliera 3.4%
-- ETH: -0.36 - trend ribassista (-3.7%), ultime 24h +3.5%, RSI 83, oscillazione giornaliera 3.7%
-- SOL: -0.40 - trend ribassista (-2.8%), ultime 24h +2.5%, RSI 91, oscillazione giornaliera 3.3%
-- XRP: -0.41 - trend ribassista (-3.2%), ultime 24h +2.9%, RSI 85, oscillazione giornaliera 2.8%
+- ADA: +0.34 - trend rialzista (+1.0%), ultime 24h +10.0%, RSI 81, oscillazione giornaliera 3.2%
+- BTC: +0.03 - trend ribassista (-2.7%), ultime 24h +6.5%, RSI 64, oscillazione giornaliera 3.4%
+- SOL: -0.03 - trend ribassista (-1.5%), ultime 24h +7.0%, RSI 77, oscillazione giornaliera 3.4%
+- ETH: -0.07 - trend ribassista (-1.7%), ultime 24h +12.5%, RSI 82, oscillazione giornaliera 4.1%
+- XRP: -0.08 - trend ribassista (-1.8%), ultime 24h +6.7%, RSI 76, oscillazione giornaliera 3.0%
