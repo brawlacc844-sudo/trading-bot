@@ -1,20 +1,27 @@
 {
   "saldo_iniziale": 30.0,
-  "contanti": 15.659950782577326,
+  "contanti": 3.216026698540036,
   "monete": {
     "ADA": {
       "qty": 104.46566365172002,
       "costo": 12.812687003926904,
       "max_prezzo": 0.121547,
       "ts": "2026-12-17T21:09:03.613926+00:00",
-      "ultimo_prezzo": 0.121547
+      "ultimo_prezzo": 0.120572
+    },
+    "ETH": {
+      "qty": 0.009135183266576006,
+      "costo": 12.44392408403729,
+      "max_prezzo": 1349.95,
+      "ts": "2026-12-18T00:57:53.329978+00:00",
+      "ultimo_prezzo": 1349.95
     }
   },
   "inizio": "2026-12-02T11:44:08.027638+00:00",
-  "minimo": 28.35743880245294,
-  "n_operazioni": 3,
+  "minimo": 28.143701347069502,
+  "n_operazioni": 4,
   "n_eccezioni": 0,
-  "ultimo_giorno": "2026-12-17",
+  "ultimo_giorno": "2026-12-18",
   "chiusa": false,
   "ultimo_avviso": "2026-12-17"
 }
