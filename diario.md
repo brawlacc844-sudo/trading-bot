@@ -79,3 +79,7 @@
 ### Giorno 18/30 (2026-12-20)
 - Valore totale 29.62€ (-1.3% rispetto a 30.00€), contanti 3.22€, zona di sicurezza: normale. Mercato: la piu' forte e' SOL (+0.67), la piu' debole ADA (+0.46).
 
+
+### Giorno 19/30 (2026-12-21)
+- Valore totale 29.10€ (-3.0% rispetto a 30.00€), contanti 3.22€, zona di sicurezza: normale. Mercato: la piu' forte e' ADA (+0.42), la piu' debole XRP (+0.24).
+
