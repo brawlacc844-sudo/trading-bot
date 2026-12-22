@@ -83,3 +83,8 @@
 ### Giorno 19/30 (2026-12-21)
 - Valore totale 29.10€ (-3.0% rispetto a 30.00€), contanti 3.22€, zona di sicurezza: normale. Mercato: la piu' forte e' ADA (+0.42), la piu' debole XRP (+0.24).
 
+- **2026-12-22 06:35 UTC - VENDITA di ADA**: vendo tutto (11.97€ incassati, perdita di 0.84€ su questa parte). Perche': il segnale e' diventato molto debole (-0.49): trend ribassista (-0.9%), ultime 24h -5.4%, RSI 35, oscillazione giornaliera 3.0%
+
+### Giorno 20/30 (2026-12-22)
+- Valore totale 27.66€ (-7.8% rispetto a 30.00€), contanti 15.18€, zona di sicurezza: normale. Mercato: la piu' forte e' ETH (-0.11), la piu' debole ADA (-0.49).
+
