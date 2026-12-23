@@ -88,3 +88,7 @@
 ### Giorno 20/30 (2026-12-22)
 - Valore totale 27.66€ (-7.8% rispetto a 30.00€), contanti 15.18€, zona di sicurezza: normale. Mercato: la piu' forte e' ETH (-0.11), la piu' debole ADA (-0.49).
 
+
+### Giorno 21/30 (2026-12-23)
+- Valore totale 28.26€ (-5.8% rispetto a 30.00€), contanti 15.18€, zona di sicurezza: normale. Mercato: la piu' forte e' SOL (+0.38), la piu' debole ADA (-0.09).
+
