@@ -1,20 +1,27 @@
 {
   "saldo_iniziale": 30.0,
-  "contanti": 15.18377147636977,
+  "contanti": 3.6867190394922638,
   "monete": {
     "ETH": {
       "qty": 0.009135183266576006,
       "costo": 12.44392408403729,
       "max_prezzo": 1470.87,
       "ts": "2026-12-18T00:57:53.329978+00:00",
-      "ultimo_prezzo": 1431.47
+      "ultimo_prezzo": 1426.77
+    },
+    "BTC": {
+      "qty": 0.00025748085528891,
+      "costo": 11.497052436877507,
+      "max_prezzo": 44250.6,
+      "ts": "2026-12-23T07:08:34.601447+00:00",
+      "ultimo_prezzo": 44250.6
     }
   },
   "inizio": "2026-12-02T11:44:08.027638+00:00",
   "minimo": 27.618572114422534,
-  "n_operazioni": 5,
+  "n_operazioni": 6,
   "n_eccezioni": 0,
   "ultimo_giorno": "2026-12-23",
   "chiusa": false,
-  "ultimo_avviso": "2026-12-22"
+  "ultimo_avviso": "2026-12-23"
 }
