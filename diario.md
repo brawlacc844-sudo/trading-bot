@@ -98,3 +98,4 @@
 - Valore totale 28.15€ (-6.2% rispetto a 30.00€), contanti 3.69€, zona di sicurezza: normale. Mercato: la piu' forte e' BTC (+0.43), la piu' debole ADA (-0.09).
 
 - **2026-12-24 07:49 UTC - VENDITA di ETH**: vendo tutto (13.15€ incassati, guadagno di 0.70€ su questa parte). Perche': incasso il guadagno: la posizione e' in profitto del 6.6% e il segnale si sta indebolendo (+0.10)
+- **2026-12-24 15:38 UTC - ACQUISTO di ETH**: spendo 11.13€. Perche': punteggio +0.46 (soglia 0.45): trend rialzista (+1.8%), ultime 24h +5.0%, RSI 77, oscillazione giornaliera 3.4%. Prudenza: se ETH e le altre cripto crollassero subito del 20%, il saldo scenderebbe a circa 24.09€.
