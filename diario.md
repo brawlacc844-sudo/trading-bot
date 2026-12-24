@@ -97,3 +97,4 @@
 ### Giorno 22/30 (2026-12-24)
 - Valore totale 28.15€ (-6.2% rispetto a 30.00€), contanti 3.69€, zona di sicurezza: normale. Mercato: la piu' forte e' BTC (+0.43), la piu' debole ADA (-0.09).
 
+- **2026-12-24 07:49 UTC - VENDITA di ETH**: vendo tutto (13.15€ incassati, guadagno di 0.70€ su questa parte). Perche': incasso il guadagno: la posizione e' in profitto del 6.6% e il segnale si sta indebolendo (+0.10)
