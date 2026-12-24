@@ -93,3 +93,7 @@
 - Valore totale 28.26€ (-5.8% rispetto a 30.00€), contanti 15.18€, zona di sicurezza: normale. Mercato: la piu' forte e' SOL (+0.38), la piu' debole ADA (-0.09).
 
 - **2026-12-23 07:08 UTC - ACQUISTO di BTC**: spendo 11.50€. Perche': punteggio +0.53 (soglia 0.45): trend rialzista (+1.5%), ultime 24h +5.3%, RSI 68, oscillazione giornaliera 4.3%. Prudenza: se BTC e le altre cripto crollassero subito del 20%, il saldo scenderebbe a circa 23.31€.
+
+### Giorno 22/30 (2026-12-24)
+- Valore totale 28.15€ (-6.2% rispetto a 30.00€), contanti 3.69€, zona di sicurezza: normale. Mercato: la piu' forte e' BTC (+0.43), la piu' debole ADA (-0.09).
+
