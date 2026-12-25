@@ -5,16 +5,16 @@
     "BTC": {
       "qty": 0.00025748085528891,
       "costo": 11.497052436877507,
-      "max_prezzo": 46182.5,
+      "max_prezzo": 46710.8,
       "ts": "2026-12-23T07:08:34.601447+00:00",
-      "ultimo_prezzo": 46182.5
+      "ultimo_prezzo": 46710.8
     },
     "ETH": {
       "qty": 0.007472262222766923,
       "costo": 11.129121068391918,
-      "max_prezzo": 1476.0,
+      "max_prezzo": 1487.71,
       "ts": "2026-12-24T15:38:17.992246+00:00",
-      "ultimo_prezzo": 1462.54
+      "ultimo_prezzo": 1487.71
     }
   },
   "inizio": "2026-12-02T11:44:08.027638+00:00",
@@ -23,5 +23,5 @@
   "n_eccezioni": 0,
   "ultimo_giorno": "2026-12-25",
   "chiusa": false,
-  "ultimo_avviso": "2026-12-24"
+  "ultimo_avviso": "2026-12-25"
 }
