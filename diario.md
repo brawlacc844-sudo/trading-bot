@@ -107,3 +107,7 @@
 ### Giorno 24/30 (2026-12-26)
 - Valore totale 28.88€ (-3.7% rispetto a 30.00€), contanti 5.71€, zona di sicurezza: normale. Mercato: la piu' forte e' ETH (+0.56), la piu' debole ADA (+0.16).
 
+
+### Giorno 25/30 (2026-12-27)
+- Valore totale 28.55€ (-4.8% rispetto a 30.00€), contanti 5.71€, zona di sicurezza: normale. Mercato: la piu' forte e' BTC (+0.48), la piu' debole ADA (-0.37).
+
