@@ -1,19 +1,19 @@
 # Riepilogo del bot (VIRTUALE)
 
-Aggiornato: 2026-12-31 10:37 UTC - giorno 29 di 30
+Aggiornato: 2026-12-31 18:12 UTC - giorno 30 di 30
 
-- **Valore totale: 29.52€** (partenza 30.00€, -1.6%)
+- **Valore totale: 28.91€** (partenza 30.00€, -3.6%)
 - Contanti: 5.71€
 - Zona di sicurezza: normale (meta' = 15.00€, limite assoluto = 10.50€)
 - Operazioni fatte: 8 (di cui in eccezione: 0)
 
 ## Cosa possiedo
-- BTC: valgono 12.33€ (pagati 11.50€, +0.83€)
-- ETH: valgono 11.49€ (pagati 11.13€, +0.36€)
+- BTC: valgono 12.00€ (pagati 11.50€, +0.50€)
+- ETH: valgono 11.21€ (pagati 11.13€, +0.08€)
 
 ## Punteggi di oggi (da -1 a +1)
-- ETH: +0.47 - trend rialzista (+2.7%), ultime 24h +3.3%, RSI 77, oscillazione giornaliera 2.8%
-- BTC: +0.44 - trend rialzista (+2.1%), ultime 24h +4.1%, RSI 76, oscillazione giornaliera 2.7%
-- ADA: +0.18 - trend rialzista (+0.8%), ultime 24h +3.1%, RSI 79, oscillazione giornaliera 3.1%
-- SOL: +0.12 - trend rialzista (+0.9%), ultime 24h +0.4%, RSI 69, oscillazione giornaliera 3.0%
-- XRP: -0.47 - trend ribassista (-2.8%), ultime 24h -0.0%, RSI 66, oscillazione giornaliera 2.1%
+- BTC: +0.64 - trend rialzista (+3.0%), ultime 24h +2.3%, RSI 21, oscillazione giornaliera 3.2%
+- ETH: +0.64 - trend rialzista (+3.5%), ultime 24h +2.1%, RSI 23, oscillazione giornaliera 3.2%
+- ADA: +0.38 - trend rialzista (+1.7%), ultime 24h +1.7%, RSI 30, oscillazione giornaliera 3.8%
+- SOL: +0.34 - trend rialzista (+1.5%), ultime 24h +1.8%, RSI 36, oscillazione giornaliera 4.0%
+- XRP: -0.34 - trend ribassista (-2.6%), ultime 24h +0.0%, RSI 23, oscillazione giornaliera 2.4%
