@@ -127,3 +127,7 @@
 ### Giorno 29/30 (2026-12-31)
 - Valore totale 29.70€ (-1.0% rispetto a 30.00€), contanti 5.71€, zona di sicurezza: normale. Mercato: la piu' forte e' SOL (+0.45), la piu' debole XRP (-0.27).
 
+
+### Giorno 30/30 (2027-01-01)
+- Valore totale 29.15€ (-2.8% rispetto a 30.00€), contanti 5.71€, zona di sicurezza: normale. Mercato: la piu' forte e' ETH (+0.38), la piu' debole XRP (-0.78).
+
