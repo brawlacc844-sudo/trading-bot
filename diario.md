@@ -131,3 +131,10 @@
 ### Giorno 30/30 (2027-01-01)
 - Valore totale 29.15€ (-2.8% rispetto a 30.00€), contanti 5.71€, zona di sicurezza: normale. Mercato: la piu' forte e' ETH (+0.38), la piu' debole XRP (-0.78).
 
+
+## FINE DELLA PROVA DI 30 GIORNI
+- Partenza: 30.00€ - Arrivo: 29.13€ (-2.9%)
+- Punto piu' basso toccato: 27.62€
+- Operazioni: 8 (in eccezione: 0)
+- Il bot ora non fa piu' operazioni. Valuta tu se continuare.
+
